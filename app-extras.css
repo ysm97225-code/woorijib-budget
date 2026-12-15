@@ -1,0 +1,14 @@
+/* 설치형 앱에만 쓰는 스타일 — 예시 안내 띠 */
+.sample-banner {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  margin: 0 0 14px; padding: 13px 15px;
+  background: var(--series-1-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 13px; color: var(--ink-2);
+}
+.sample-banner b { color: var(--ink); font-weight: 650; }
+.sample-banner .btn {
+  flex: 0 0 auto; margin-left: auto;
+  padding: 9px 16px; font-size: 13.5px;
+}

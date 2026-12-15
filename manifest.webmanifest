@@ -1,0 +1,17 @@
+{
+  "name": "우리집 자산관리",
+  "short_name": "우리집가계부",
+  "description": "부부가 함께 쓰는 가계부·자산관리. 기록은 이 기기 안에만 남습니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf7f0",
+  "theme_color": "#fdf7f0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

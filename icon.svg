@@ -1,0 +1,21 @@
+<!--
+  앱 아이콘 — 레고 브릭 한 개.
+  홈 화면에서 48px 로 줄어들어도 알아볼 수 있게 요소를 셋(배경·돌기·몸체)만 씁니다.
+  가운데 쪽에만 그려서 안드로이드가 둥글게 잘라도(maskable) 잘리지 않습니다.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#2a78d6"/>
+
+  <!-- 돌기 — 몸체보다 먼저 그려서 윗부분만 보이게 합니다 -->
+  <g fill="#dce9fa">
+    <circle cx="176" cy="192" r="34"/>
+    <circle cx="256" cy="192" r="34"/>
+    <circle cx="336" cy="192" r="34"/>
+  </g>
+
+  <!-- 브릭 몸체 -->
+  <rect x="116" y="192" width="280" height="160" rx="22" fill="#ffffff"/>
+
+  <!-- 몸체 위쪽 띠 — 플라스틱의 광택 한 줄 -->
+  <rect x="116" y="192" width="280" height="34" rx="17" fill="#f2f7fe"/>
+</svg>
