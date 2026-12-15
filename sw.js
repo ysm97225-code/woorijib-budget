@@ -8,7 +8,7 @@
  * 옛 파일을 버리고 새것을 받습니다. (기록은 캐시가 아니라 localStorage 에 있어서
  * 캐시를 지워도 사라지지 않습니다.)
  */
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'woorijib-' + VERSION;
 
 var ASSETS = [

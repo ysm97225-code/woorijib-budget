@@ -631,7 +631,9 @@
   API.exportData = function () { return dumpState(); };
   API.importData = function (json) {
     var d = typeof json === 'string' ? JSON.parse(json) : json;
-    if (!applyState(d && d.tx === undefined && d.data ? d.data : d)) {
+    // 백업 파일이 { data: {...} } 로 한 겹 싸여 있는 경우도 받아 줍니다
+    var payload = (d && d.data && d.tx === undefined) ? d.data : d;
+    if (!applyState(payload)) {
       throw new Error('백업 파일이 아니에요. 내보내기로 받은 .json 파일을 골라 주세요.');
     }
     isSample = false;
@@ -1849,6 +1851,21 @@ a { color: var(--series-1); }
         <a class="btn secondary" id="openSheetLink" target="_blank" rel="noopener"
            style="display:block;text-align:center;text-decoration:none;padding:13px">구글 시트 열기</a>
       </div>
+
+      <div class="card">
+        <div class="card-head"><h2>설치형 앱으로 옮기기</h2></div>
+        <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-2)">
+          지금까지의 기록을 파일로 받아, 설치형 앱의 <b>[백업 불러오기]</b>에 넣으면 그대로 옮겨집니다.
+        </p>
+        <div class="card-note" style="margin-bottom:14px">
+          <b>한 번 복사해 가는 것입니다.</b> 옮긴 뒤에는 두 쪽이 따로 굴러갑니다 —
+          여기서 고친 것이 앱에 가지 않고, 그 반대도 마찬가지예요.
+          시세 연동 자산은 <b>지금 평가액이 고정값으로</b> 들어갑니다.
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn secondary" id="exportAppBtn">앱으로 옮길 파일 받기</button>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -2229,6 +2246,26 @@ function wireEvents() {
   on('saveStartDayBtn', 'click', saveStartDay);
   on('saveAlertBtn', 'click', saveAlertSettings);
   on('saveCfgBtn', 'click', saveCategories);
+
+  // 설치형 앱으로 옮길 파일 받기 — 시트 전체를 앱이 읽는 모양으로 내려받습니다
+  on('exportAppBtn', 'click', function () {
+    var btn = this;
+    btn.disabled = true; btn.textContent = '만드는 중…';
+    call('exportForApp').then(function (d) {
+      var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '우리집자산관리-앱으로옮기기-' + (S.today || '') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      btn.disabled = false; btn.textContent = '앱으로 옮길 파일 받기';
+      toast('파일을 받았어요. 앱에서 [백업 불러오기]로 넣으세요');
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = '앱으로 옮길 파일 받기';
+      fail(e);
+    });
+  });
 
   var t;
   window.addEventListener('resize', function () {
@@ -4738,12 +4775,14 @@ function openGoalContribution(id) {
     var page = document.getElementById('page-settings');
     if (!page) return;
 
-    // 설치형 앱에는 구글 시트가 없습니다. '원본 데이터' 안내는 틀린 말이 되므로 치웁니다.
-    var sheetLink = document.getElementById('openSheetLink');
-    if (sheetLink) {
-      var sheetCard = sheetLink.closest('.card');
-      if (sheetCard) sheetCard.remove();
-    }
+    // 설치형 앱에는 구글 시트가 없습니다. 시트를 전제로 한 카드 둘은 치웁니다.
+    //   · '원본 데이터' — 열 시트가 없음
+    //   · '설치형 앱으로 옮기기' — 여기가 바로 그 앱임 (아래 '백업'이 같은 일을 합니다)
+    ['openSheetLink', 'exportAppBtn'].forEach(function (id) {
+      var node = document.getElementById(id);
+      var card = node && node.closest('.card');
+      if (card) card.remove();
+    });
 
     if (document.getElementById(CARD_ID)) return;
 

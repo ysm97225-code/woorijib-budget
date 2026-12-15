@@ -55,12 +55,14 @@
     var page = document.getElementById('page-settings');
     if (!page) return;
 
-    // 설치형 앱에는 구글 시트가 없습니다. '원본 데이터' 안내는 틀린 말이 되므로 치웁니다.
-    var sheetLink = document.getElementById('openSheetLink');
-    if (sheetLink) {
-      var sheetCard = sheetLink.closest('.card');
-      if (sheetCard) sheetCard.remove();
-    }
+    // 설치형 앱에는 구글 시트가 없습니다. 시트를 전제로 한 카드 둘은 치웁니다.
+    //   · '원본 데이터' — 열 시트가 없음
+    //   · '설치형 앱으로 옮기기' — 여기가 바로 그 앱임 (아래 '백업'이 같은 일을 합니다)
+    ['openSheetLink', 'exportAppBtn'].forEach(function (id) {
+      var node = document.getElementById(id);
+      var card = node && node.closest('.card');
+      if (card) card.remove();
+    });
 
     if (document.getElementById(CARD_ID)) return;
 

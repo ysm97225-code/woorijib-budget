@@ -603,7 +603,9 @@
   API.exportData = function () { return dumpState(); };
   API.importData = function (json) {
     var d = typeof json === 'string' ? JSON.parse(json) : json;
-    if (!applyState(d && d.tx === undefined && d.data ? d.data : d)) {
+    // 백업 파일이 { data: {...} } 로 한 겹 싸여 있는 경우도 받아 줍니다
+    var payload = (d && d.data && d.tx === undefined) ? d.data : d;
+    if (!applyState(payload)) {
       throw new Error('백업 파일이 아니에요. 내보내기로 받은 .json 파일을 골라 주세요.');
     }
     isSample = false;
