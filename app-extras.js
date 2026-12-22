@@ -129,7 +129,15 @@
     };
   }
 
-  wrap('renderAll', function () { syncBanner(); injectBackupCard(); });
+  /* 사진으로 입력은 구글 드라이브가 글자를 읽어 주는 기능이라
+     이 앱(서버 없음)에서는 쓸 수 없습니다. 버튼을 두면 눌러도 오류만 나므로 치웁니다. */
+  function hidePhotoButton() {
+    var b = document.getElementById('photoBtn');
+    if (b) b.remove();
+  }
+
+  wrap('renderAll', function () { syncBanner(); injectBackupCard(); hidePhotoButton(); });
+  wrap('renderLedger', hidePhotoButton);
   wrap('renderSettings', injectBackupCard);
   wrap('goTo', syncBanner);
 })();
